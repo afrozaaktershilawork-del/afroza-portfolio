@@ -56,6 +56,11 @@ section{padding:clamp(52px,7vw,104px) var(--side)}
 .services dl div{border-top:2px solid var(--green);padding-top:16px}
 .services dt{font-weight:700;font-size:23px;line-height:1.2;color:var(--green)}.services dd{margin-top:8px}
 
+.reviews{background:#dfeee5}
+.reviews>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(32px,6vw,96px);margin-top:44px}
+.reviews blockquote{margin:0;font-size:clamp(20px,1.9vw,25px);line-height:1.4;text-wrap:pretty}
+.reviews figcaption{margin-top:16px}.reviews b{display:block;color:var(--green)}
+
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;background:var(--gold);color:var(--deep)}
 .about p{margin-top:16px;font-size:19px}
 .about ul{list-style:none;padding:0}
@@ -92,7 +97,7 @@ dialog img{margin:auto;max-height:80vh;border-radius:8px}
   .hero .paar{order:-1;height:24px;background:none;position:relative;overflow:hidden}
   .hero .paar::before{content:"";position:absolute;top:0;left:0;width:24px;height:100vw;transform-origin:0 0;transform:rotate(-90deg) translateX(-24px);background:var(--zari) 0 0/24px 24px var(--green)}
   .say{padding:28px var(--gut) 44px}.say p{font-size:17px;margin-top:14px}.row{margin-top:22px}
-  .nav nav a:not(.btn){display:none}.about,.contact,.services dl{grid-template-columns:minmax(0,1fr)}
+  .nav nav a:not(.btn){display:none}.about,.contact,.services dl,.reviews>div{grid-template-columns:minmax(0,1fr)}
   .services dl{gap:28px}.slide img{height:300px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
