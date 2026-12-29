@@ -6,17 +6,17 @@
   <title>Leave a Review | Afroza Akter</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;900&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="js/email.min.js"></script>
   <script>emailjs.init('X0qFevAwKiVX4Eo-G');</script>
   <style>
-    :root{--cream:#fff8f1;--cream-2:#f5e3d2;--cream-3:#eecaa5;--orange:#fa5729;--orange-bg:#ffe8e2;--dark:#0b120e;--dark-2:#515753;--dark-3:#9da29f;--green:#1a5032;--green-lt:#509870;--green-bg:#dbf5e6;--green-pale:#a5debe;--font-h:'Onest',sans-serif;--font-b:'Work Sans',sans-serif;--r1:8px;--r3:24px;--rf:999px;--tf:.18s ease;--tm:.35s cubic-bezier(.4,0,.2,1)}
+    :root{--cream:#f3f7f4;--cream-2:#f5e3d2;--cream-3:#a9c3b5;--orange:#0b4a30;--orange-bg:#ffe8e2;--dark:#10201a;--dark-2:#515753;--dark-3:#dcebe2;--green:#1a5032;--green-lt:#509870;--green-bg:#dbf5e6;--green-pale:#a5debe;--font-h:'Anek Latin',sans-serif;--font-b:'Anek Latin',sans-serif;--r1:8px;--r3:24px;--rf:999px;--tf:.18s ease;--tm:.35s cubic-bezier(.4,0,.2,1)}
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{font-size:16px}body{font-family:var(--font-b);background:var(--cream);color:var(--dark);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+    html{font-size:16px}body{font-family:var(--font-b);background:#0b4a30;color:var(--dark);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
     .wrap{max-width:520px;width:100%}
-    .logo{font-family:var(--font-h);font-size:1.45rem;font-weight:900;letter-spacing:-1px;text-align:center;margin-bottom:.5rem;text-decoration:none;display:block;color:var(--dark)}
-    .logo span{color:var(--orange)}
+    .logo{font-family:var(--font-h);font-size:1.45rem;font-weight:900;letter-spacing:-1px;text-align:center;margin-bottom:.5rem;text-decoration:none;display:block;color:#fff}
+    .logo span{color:#f2b632}
     .sub{text-align:center;font-size:.85rem;color:var(--dark-3);margin-bottom:2rem}
     .card{background:#fff;border:1px solid var(--cream-3);border-radius:var(--r3);padding:2.2rem;box-shadow:0 8px 32px rgba(11,18,14,.06)}
     h1{font-family:var(--font-h);font-size:1.6rem;font-weight:900;letter-spacing:-1px;text-align:center;margin-bottom:.4rem}
@@ -25,25 +25,25 @@
     .f-gr{margin-bottom:1rem}
     .f-gr label{display:block;font-size:.78rem;font-weight:600;color:var(--dark);margin-bottom:.38rem}
     .f-gr input,.f-gr textarea,.f-gr select{width:100%;padding:.75rem .95rem;border:1.5px solid var(--cream-3);border-radius:var(--r1);font-size:.88rem;color:var(--dark);background:var(--cream);outline:none;resize:vertical;font-family:var(--font-b);transition:all var(--tf)}
-    .f-gr input:focus,.f-gr textarea:focus,.f-gr select:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 3px rgba(250,87,41,.1)}
+    .f-gr input:focus,.f-gr textarea:focus,.f-gr select:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 3px rgba(11,74,48,.2)}
     .stars{display:flex;gap:.3rem;justify-content:center;margin-bottom:1.5rem}
     .stars i{font-size:2rem;color:var(--cream-3);cursor:pointer;transition:all var(--tf)}
     .stars i.active{color:#f59e0b;transform:scale(1.1)}
     .stars i:hover{color:#f59e0b;transform:scale(1.15)}
     .btn-sub{width:100%;padding:.88rem;background:var(--orange);color:#fff;border-radius:var(--r1);font-size:.92rem;font-weight:700;font-family:var(--font-b);cursor:pointer;border:none;transition:all var(--tm);display:flex;align-items:center;justify-content:center;gap:.5rem}
-    .btn-sub:hover{background:#e44d22;transform:translateY(-2px);box-shadow:0 8px 22px rgba(250,87,41,.3)}
+    .btn-sub:hover{background:#07331f;transform:translateY(-2px);box-shadow:0 8px 22px rgba(7,51,31,.3)}
     .btn-sub:disabled{opacity:.6;cursor:not-allowed;transform:none}
     .f-ok{display:none;align-items:center;gap:.7rem;padding:.85rem 1rem;background:var(--green-bg);border:1px solid var(--green-pale);border-radius:var(--r1);color:var(--green);font-size:.85rem;margin-top:.7rem}
     .f-err{display:none;align-items:center;gap:.7rem;padding:.85rem 1rem;background:#fee2e2;border:1px solid #fca5a5;border-radius:var(--r1);color:#b91c1c;font-size:.85rem;margin-top:.7rem}
     .back{display:block;text-align:center;margin-top:1.5rem;font-size:.82rem;color:var(--dark-3);text-decoration:none}
-    .back:hover{color:var(--orange)}
+    .back:hover{color:#f2b632}
     @media(max-width:500px){body{padding:1rem}.card{padding:1.5rem}h1{font-size:1.3rem}}
   </style>
 </head>
 <body>
 <div class="wrap">
-  <a href="index.html" class="logo">Afroza<span>.</span></a>
-  <p class="sub">Client Review Portal</p>
+  <a href="index.html" class="logo">Afroza Akter</a>
+  <p class="sub">Client reviews</p>
   <div class="card">
     <h1>Share Your <span>Experience</span></h1>
     <p class="desc">Your feedback means the world to me. Please take a moment to share how our collaboration went.</p>
