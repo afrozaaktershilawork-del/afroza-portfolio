@@ -1,55 +1,81 @@
 {
 const $ = id => document.getElementById(id);
+const V = 'assets/video/', S = 'assets/still/', W = 'assets/web/', OLD = 'assets/videos/';
+const icon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
 
-// Add a project: put its images in assets/web and add a line here.
-// bg / fg are the band colours; files are names without .webp
-const projects = [
-  {name:'Big Ticket', text:'A five-slide Instagram carousel for a curated home shop, from one coffee maker to a full wishlist.', bg:'#e4dcfb', fg:'#2f1a78', files:['ig1','ig2','ig3','ig4','ig5']},
-  {name:'Jarik', text:'A six-slide LinkedIn carousel that explains an AI hiring tool one problem at a time.', bg:'#0b62d6', fg:'#ffffff', files:['ln1','ln2','ln3','ln4','ln5','ln6']},
-  {name:'WellNestToday', text:'Launch posts for a wellness page: calm prompts, a five-minute reset and a post worth saving.', bg:'#93a78a', fg:'#14251a', files:['cd1','cd2','cd3','cd4','cd2_3','cd2_2','cd2_1']},
-  {name:'Solshine', text:'An educational carousel for a medical practice on stress and recovery, ending in a booking prompt.', bg:'#ffe9a3', fg:'#5a2a10', files:['dr1','dr2','dr3','dr4']},
-  {name:'MirrorGlowRoom', text:'Three welcome posts that introduce a new skincare page and what followers can expect from it.', bg:'#e9d3cb', fg:'#4a221c', files:['cd3_1','cd3_2','cd3_3']},
-];
-const reels = [['v1','Nina Wetz, talking to camera'],['v2','Nina Wetz, personal story'],['v3','Nina Wetz, on location'],['v4','Apartment listing tour']];
-
-const arrow = d => `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="${d}"/></svg>`;
-$('projects').innerHTML = projects.map((p,i) => `
-  <article class="project" style="--b:${p.bg};--f:${p.fg}">
-    <div class="txt"><h3>${p.name}</h3><p>${p.text}</p>
-      <div class="move"><button data-go="-1" aria-label="Previous slides, ${p.name}">${arrow('M12 4l-6 6 6 6')}</button><button data-go="1" aria-label="Next slides, ${p.name}">${arrow('M8 4l6 6-6 6')}</button></div></div>
-    <div class="strip" tabindex="0" aria-label="${p.name} slides">${p.files.map((f,n) => `<button class="slide" data-p="${i}" data-n="${n}" aria-label="Open slide ${n+1}"><img src="assets/web/${f}.webp" width="1080" height="${i===1?1350:1080}" loading="lazy" alt="${p.name}, slide ${n+1} of ${p.files.length}"></button>`).join('')}</div>
-  </article>`).join('');
-$('reels').innerHTML = reels.map(([f,t]) => `<figure><video src="assets/videos/${f}.mp4" poster="assets/web/${f}.jpg" controls playsinline preload="none" aria-label="${t}"></video><figcaption>${t}</figcaption></figure>`).join('');
-
-const move = (strip,d) => strip.scrollBy({left: d*(strip.firstElementChild.offsetWidth+16), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-document.querySelectorAll('.strip').forEach(s => s.addEventListener('keydown', e => {
-  const d = {ArrowRight:1,ArrowLeft:-1}[e.key];
-  if (d && e.target.tagName !== 'VIDEO') { e.preventDefault(); move(s,d); }
-}));
-// Only one reel plays at a time
-$('reels').addEventListener('play', e => document.querySelectorAll('video').forEach(v => v !== e.target && v.pause()), true);
-
-// Slide viewer
-let at = [0,0];
-const show = (p,n) => {
-  const f = projects[p].files; n = (n+f.length)%f.length; at = [p,n];
-  $('big').src = `assets/web/${f[n]}.webp`; $('big').alt = `${projects[p].name}, slide ${n+1}`;
-  $('count').textContent = `${n+1} / ${f.length}`;
+/* ---------- Your work. To add a video: put the .mp4 in assets/video, a cover
+   image in assets/still, then copy one line below and change the words. ---------- */
+const work = {
+  perfume: {name:'Perfume ad', len:'10 seconds', src:V+'perfume.mp4', loop:V+'perfume-loop.mp4', pic:S+'perfume-hold.jpg',
+    text:'A vertical fragrance ad with an AI presenter.', did:['Product in frame from the first second','Spray and reaction shots show it in use','Black and gold styling for a premium look']},
+  oil: {name:'Face oil ad', len:'12 seconds', src:V+'face-oil.mp4', loop:V+'face-oil-loop.mp4', pic:S+'oil-hook.jpg',
+    text:'A UGC-style skincare ad for a rosehip oil, made with AI.', did:['Opens on a surprised reaction','Close-ups that show texture and glow','Fast cuts for TikTok and Reels']},
+  talk: {name:'Talking-head reel', len:'17 seconds', src:V+'talking-head.mp4', loop:V+'talking-head-loop.mp4', pic:S+'talk-pip.jpg',
+    text:'A reel for a wellness business, edited so the story is easy to follow on mute.', did:['Energetic opening to catch attention','Bold captions with highlighted keywords','B-roll with the speaker in picture']},
+  r1: {name:'Moving from love', len:'Captioned reel', src:OLD+'v1.mp4', pic:W+'v1.jpg'},
+  r2: {name:'A personal story', len:'Captioned reel', src:OLD+'v2.mp4', pic:W+'v2.jpg'},
+  r3: {name:'On location', len:'Captioned reel', src:OLD+'v3.mp4', pic:W+'v3.jpg'},
+  r4: {name:'Apartment tour', len:'Listing video', src:OLD+'v4.mp4', pic:W+'v4.jpg'},
 };
-$('projects').addEventListener('click', e => {
-  const go = e.target.closest('[data-go]'), s = e.target.closest('.slide');
-  if (go) move(go.closest('.project').querySelector('.strip'), +go.dataset.go);
-  if (s) { show(+s.dataset.p, +s.dataset.n); $('box').showModal(); }
-});
-$('prev').onclick = () => show(at[0],at[1]-1);
-$('next').onclick = () => show(at[0],at[1]+1);
-$('close').onclick = () => $('box').close();
-$('box').addEventListener('click', e => e.target === $('box') && $('box').close());
-$('box').addEventListener('keydown', e => { if (e.key==='ArrowRight') $('next').click(); if (e.key==='ArrowLeft') $('prev').click(); });
+const posts = [
+  {name:'Big Ticket', text:'Five-slide Instagram carousel for a home shop.', files:['ig1','ig2','ig3','ig4','ig5']},
+  {name:'MirrorGlowRoom', text:'Welcome posts for a new skincare page.', files:['cd3_1','cd3_2','cd3_3']},
+  {name:'WellNestToday', text:'Launch posts for a wellness page.', files:['cd1','cd2','cd3','cd4','cd2_3','cd2_2','cd2_1']},
+  {name:'Solshine', text:'Educational carousel for a medical practice.', files:['dr2','dr3','dr4']},
+  {name:'Jarik', text:'Six-slide LinkedIn carousel for a hiring tool.', files:['ln1','ln2','ln3','ln4','ln5','ln6']},
+];
+const quotes = [
+  ['Afroza did an amazing job! She’s a talented and solid designer, highly dedicated to her work, and always punctual with deadlines. Her professionalism and creativity truly stand out — highly recommended!','Upwork client','Beauty brand Instagram posts, 2025'],
+  ['Afroza was a pleasure to work with. She demonstrated a good understanding of social media marketing and strategy, and her communication was clear, concise, and to the point. We appreciate her contributions and wish her continued success in her future projects.','Upwork client','Social media marketing, 2026'],
+  ['Working with Afroza was seamless. She understood our vision immediately and delivered content that exceeded expectations every single time.','Lisa Park','Marketing Director, FreshFoods'],
+  ['Afroza transformed our Instagram completely. Engagement went from near zero to thousands of genuine interactions within 3 months. Absolutely phenomenal work!','James Mitchell','CEO, StyleBrand Co.'],
+  ["Best investment we made. Afroza's Meta Ads campaign gave us a 4x return on ad spend. She knows exactly what she is doing and communicates brilliantly.",'Sarah Rodriguez','Owner, Bloom Boutique'],
+  ['Incredibly professional. The content strategy she built set us apart from competitors. Our brand now has a real voice and identity. Highly recommend!','David Kim','Founder, TechNova'],
+];
 
-// Contact form: keeps an unsent draft, sends with EmailJS, falls back to WhatsApp
+/* ---------- Page ---------- */
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('phones').innerHTML = ['oil','perfume','talk'].map(k => `<button data-v="${k}" aria-label="Play with sound: ${work[k].name}"><video src="${work[k].loop}" poster="${work[k].pic}" muted loop playsinline ${still?'preload="none"':'autoplay'}></video><span class="play">${icon}${work[k].name}</span></button>`).join('');
+
+const media = k => `<button class="media" data-v="${k}" aria-label="Play ${work[k].name}"><img src="${work[k].pic}" alt="Frame from ${work[k].name}" loading="lazy"><span class="play">${icon}Play</span></button>`;
+const wide = k => `<article class="card wide-card">${media(k)}<div class="info"><h3>${work[k].name}</h3><p>${work[k].text} ${work[k].len}.</p><ul>${work[k].did.map(d => `<li>${d}</li>`).join('')}</ul></div></article>`;
+const small = k => `<article class="card small">${media(k)}<div class="info"><h3>${work[k].name}</h3><p>${work[k].len}</p></div></article>`;
+const tabs = [
+  ['AI product ads','2 videos','ai', ['perfume','oil'].map(wide)],
+  ['Edited footage','5 videos','edits', [wide('talk'), ...['r1','r2','r3','r4'].map(small)]],
+  ['Posts and carousels','5 sets','posts', posts.map((p,i) => `<article class="card"><button class="media" data-p="${i}" aria-label="Open ${p.name}, ${p.files.length} slides"><img src="${W+p.files[0]}.webp" alt="${p.name}, first slide" loading="lazy"></button><div class="info"><h3>${p.name}</h3><p>${p.text}</p></div></article>`)],
+];
+$('tabs').innerHTML = tabs.map(([t,n,c],i) => `<button role="tab" id="tab-${c}" aria-controls="panel-${c}" aria-selected="${!i}" tabindex="${i?-1:0}">${t}<small>${n}</small></button>`).join('');
+$('panels').innerHTML = tabs.map(([,,c,h],i) => `<div class="panel ${c}" role="tabpanel" id="panel-${c}" aria-labelledby="tab-${c}" ${i?'hidden':''}>${h.join('')}</div>`).join('');
+const tabEls = [...$('tabs').children];
+const pick = i => { tabEls.forEach((t,n) => { t.setAttribute('aria-selected', n===i); t.tabIndex = n===i?0:-1; $('panels').children[n].hidden = n!==i; }); };
+tabEls.forEach((t,i) => { t.onclick = () => pick(i); t.onkeydown = e => { const d={ArrowRight:1,ArrowLeft:-1}[e.key]; if (d) { const n=(i+d+3)%3; pick(n); tabEls[n].focus(); } }; });
+
+$('quotes').innerHTML = quotes.map(([q,n,r]) => `<figure><blockquote>“${q}”</blockquote><figcaption><b>${n}</b>${r}</figcaption></figure>`).join('');
+
+/* ---------- Viewer: plays videos with sound, flips through slides ---------- */
+let set = null, at = 0;
+const slide = n => { at = (n+set.files.length)%set.files.length;
+  $('stage').innerHTML = `<img src="${W+set.files[at]}.webp" alt="${set.name}, slide ${at+1}">`; $('count').textContent = `${at+1} / ${set.files.length}`; };
+document.addEventListener('click', e => {
+  const v = e.target.closest('[data-v]'), p = e.target.closest('[data-p]'), need = e.target.closest('[data-need]');
+  if (need) $('service').value = need.dataset.need;
+  if (!v && !p) return;
+  $('box').classList.toggle('single', !!v); set = null;
+  if (v) { const w = work[v.dataset.v]; $('stage').innerHTML = `<video src="${w.src}" poster="${w.pic}" controls playsinline aria-label="${w.name}"></video>`; }
+  else { set = posts[p.dataset.p]; slide(0); }
+  document.querySelectorAll('#phones video').forEach(x => x.pause());
+  $('box').showModal();
+  if (v) $('stage').firstChild.play().catch(() => {});
+});
+$('prev').onclick = () => slide(at-1); $('next').onclick = () => slide(at+1); $('close').onclick = () => $('box').close();
+$('box').onclick = e => { if (e.target === $('box')) $('box').close(); };
+$('box').onkeydown = e => { if (set && e.key==='ArrowRight') slide(at+1); if (set && e.key==='ArrowLeft') slide(at-1); };
+$('box').onclose = () => { $('stage').innerHTML = ''; if (!still) document.querySelectorAll('#phones video').forEach(x => x.play().catch(() => {})); };
+
+/* ---------- Contact form: keeps an unsent draft, sends with EmailJS, falls back to WhatsApp ---------- */
 const form = $('form'), fields = ['name','email','service','message'];
-try { const d = JSON.parse(sessionStorage.draft||'{}'); fields.forEach(f => d[f] && ($(f).value = d[f])); } catch {}
+try { const d = JSON.parse(sessionStorage.draft||'{}'); fields.forEach(f => { if (d[f] && (f!=='service' || [...$(f).options].some(o => o.value===d[f]))) $(f).value = d[f]; }); } catch {}
 form.addEventListener('input', () => { try { sessionStorage.draft = JSON.stringify(Object.fromEntries(fields.map(f => [f,$(f).value]))); } catch {} });
 form.addEventListener('submit', async e => {
   e.preventDefault();

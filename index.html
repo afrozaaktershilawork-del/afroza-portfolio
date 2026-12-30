@@ -4,120 +4,146 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Afroza Akter portfolio</title>
-<meta name="claude:search" content="Portfolio website of Afroza Akter, a social media and digital marketer. Visitors swipe through real carousels, posts and reels, each on a band in that brand's colour, read about services and client reviews, and get in touch by form, WhatsApp or email. Deep saree green, gold border pattern and a large portrait.">
-<meta name="description" content="Afroza Akter runs social media, content and paid ads for growing brands. See carousels, launch posts and reels, and get in touch.">
-<meta property="og:title" content="Afroza Akter, social media and digital marketing">
-<meta property="og:description" content="Carousels, launch posts, reels and paid ads for growing brands.">
+<meta name="claude:search" content="Portfolio website of Afroza Akter, a short-form video editor and AI video creator for beauty and ecommerce brands. Visitors watch vertical product ads and reels, switch between AI ads, edited footage and social posts, read reviews and get in touch. Black, spacious layout with thin large headlines, boxed panels and a warm peach glow.">
+<meta name="description" content="Afroza Akter edits Reels, TikToks and UGC-style ads, and makes AI product videos for beauty and ecommerce brands. Top Rated on Upwork with 100% Job Success.">
+<meta property="og:title" content="Afroza Akter, short videos for beauty brands">
+<meta property="og:description" content="Reels, TikToks, UGC-style ads and AI product videos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..700&family=Funnel+Sans:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 
 <header class="nav">
   <a class="name" href="#top">Afroza Akter</a>
-  <nav aria-label="Main">
-    <a href="#work">Work</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#about">About</a>
-    <a class="btn gold" href="#contact">Contact</a>
-  </nav>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#start">Services</a><a href="#process">Process</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></nav>
+  <a class="btn white" href="#contact">Let's talk</a>
 </header>
 
 <main id="top">
 <section class="hero">
-  <div class="say">
-    <h1>I run social media, content and ads for growing brands.</h1>
-    <p>I'm Afroza, a digital marketer in Bangladesh. I plan the posts, design them, write the words and run the campaigns behind them.</p>
-    <div class="row">
-      <a class="btn gold" href="#work">See my work</a>
-      <a class="btn line" href="https://youtu.be/8oON21G1Bqg" target="_blank" rel="noopener">Watch my intro</a>
-    </div>
+  <a class="badge" href="https://www.upwork.com/freelancers/~01c1aa9cfa212431ca" target="_blank" rel="noopener"><b>Top Rated</b> on Upwork, 100% Job Success</a>
+  <h1>Short videos<br>for beauty brands</h1>
+  <p>I edit your footage, or make the video with AI from your product photos. Either way it is ready for TikTok, Reels and Shorts.</p>
+  <div class="cta"><a class="btn white" href="#contact">Get your video</a><a class="btn box" href="#work" aria-label="See the work"><svg viewBox="0 0 20 20"><path d="M10 4v12M5 11l5 5 5-5"/></svg></a></div>
+  <div class="phones" id="phones"></div>
+</section>
+
+<section id="every">
+  <h2>What goes into every video</h2>
+  <p class="sub">Three things I check before you see a cut.</p>
+  <div class="three">
+    <figure>
+      <div class="shot"><img src="assets/still/oil-hook.jpg" alt="Opening frame of the face oil ad: a surprised reaction" loading="lazy"><div class="time"><i style="width:25%"></i><span>0:03</span></div></div>
+      <figcaption><h3>Hook</h3><p>The first three seconds decide who stays. The video opens on a reaction, a question or the product itself.</p></figcaption>
+    </figure>
+    <figure>
+      <div class="shot"><img src="assets/still/talk-cap.jpg" alt="Talking-head reel with bold captions" loading="lazy"><div class="time"><i style="width:58%"></i><span>Sound off</span></div></div>
+      <figcaption><h3>Captions and pace</h3><p>Easy-to-read captions for people watching on mute, and tight cuts with no dead space.</p></figcaption>
+    </figure>
+    <figure>
+      <div class="shot"><img src="assets/still/perfume-spray.jpg" alt="Perfume sprayed on a wrist in the fragrance ad" loading="lazy"><div class="time"><i style="width:100%"></i><span>9:16</span></div></div>
+      <figcaption><h3>Finish</h3><p>Music, sound effects and color correction by hand, then the right format for each platform.</p></figcaption>
+    </figure>
   </div>
-  <div class="paar" aria-hidden="true"></div>
-  <img src="assets/web/profile.webp" width="896" height="1200" alt="Afroza Akter smiling, in a green and gold saree with a navy blouse">
 </section>
 
-<section class="intro" id="work">
-  <h2>Work, the way it looked in the feed</h2>
-  <p>Swipe through each set as a follower would. Tap any slide to see it full size.</p>
-</section>
-<div id="projects"></div>
-
-<section class="reels">
-  <div class="head"><h2>Reels</h2><p>Short vertical videos with on-screen captions, cut for sound on or off.</p></div>
-  <div class="strip" id="reels" tabindex="0" aria-label="Reels"></div>
+<section id="work">
+  <h2>The work</h2>
+  <p class="sub">What are you looking for?</p>
+  <div class="tabs" role="tablist" aria-label="Type of work" id="tabs"></div>
+  <div id="panels"></div>
 </section>
 
-<section class="services" id="services">
-  <h2>What I can take off your hands</h2>
-  <dl>
-    <div><dt>Social media management</dt><dd>Content calendar, daily posting, replies and audience growth on Instagram, Facebook and TikTok.</dd></div>
-    <div><dt>Content creation</dt><dd>Carousels, graphics, reels and stories, with copy written for the people you want to reach.</dd></div>
-    <div><dt>Paid advertising</dt><dd>Meta and Google campaigns, from audience research and retargeting to scaling the ads that work.</dd></div>
-    <div><dt>Brand identity</dt><dd>Visual identity, brand voice, colours and guidelines your whole team can follow.</dd></div>
-    <div><dt>SEO and digital strategy</dt><dd>Keyword research and a plan for steady organic traffic over the long term.</dd></div>
-    <div><dt>Analytics and reports</dt><dd>Clear reports on what is working, what is not, and what to do next.</dd></div>
-  </dl>
+<section id="start">
+  <h2>Two ways to start</h2>
+  <p class="sub">You get a vertical video either way, ready to post or run as an ad.</p>
+  <div class="two">
+    <article>
+      <h3>I have footage</h3>
+      <p class="lead">Send the raw clips and I edit them.</p>
+      <ul><li>TikTok Shop and product videos</li><li>Instagram Reels and YouTube Shorts</li><li>UGC-style ads for TikTok, Instagram and Facebook</li><li>Talking-head clips with clean cuts and captions</li></ul>
+      <p class="tools">Edited in CapCut and Adobe Premiere Pro</p>
+      <a class="btn line" href="#contact" data-need="Edit my footage">Send me your clips</a>
+    </article>
+    <article class="lit">
+      <h3>I only have product photos</h3>
+      <p class="lead">Send the photos and I create the video with AI.</p>
+      <ul><li>AI product videos made from your photos</li><li>Cinematic commercials for beauty and fragrance</li><li>AI presenters in a natural UGC style</li><li>AI b-roll to fill the gaps in real footage</li></ul>
+      <p class="tools">Made with Kling AI, Veo and Omni Flash, finished by hand</p>
+      <a class="btn white" href="#contact" data-need="AI video from product photos">Send me your product</a>
+    </article>
+  </div>
+  <p class="also">Need captions, scheduling or a content calendar too? I handle social media management as well.</p>
 </section>
 
-<section class="reviews" id="reviews">
+<section id="process">
+  <h2>How it works</h2>
+  <p class="sub">You approve the style on one video before I make the rest.</p>
+  <ol class="steps">
+    <li><div><h3>Send your clips or product link</h3><p>Add one or two videos you like, so I know the look you are after.</p></div>
+      <div class="scene chat"><p>Here is the product. I like fast cuts like this one.</p><img src="assets/still/oil-bottle.jpg" alt="Product photo of a face oil bottle" loading="lazy"><p class="me">Got it. I will send a hook idea first.</p></div></li>
+    <li><div><h3>Check the first video</h3><p>I make one video first, so you can tell me what to change before I go further.</p></div>
+      <div class="scene one"><img src="assets/still/perfume-hold.jpg" alt="Frame from the perfume ad" loading="lazy"><p>Hold on the bottle a little longer here</p></div></li>
+    <li><div><h3>Get the full set</h3><p>Once you are happy, I keep the same look across every video.</p></div>
+      <div class="scene set"><img src="assets/still/oil-face.jpg" alt="" loading="lazy"><img src="assets/still/oil-drop.jpg" alt="" loading="lazy"><img src="assets/still/oil-bottle.jpg" alt="" loading="lazy"></div></li>
+  </ol>
+</section>
+
+<section id="reviews">
   <h2>What clients say</h2>
-  <div>
-    <figure><blockquote>“Afroza transformed our Instagram completely. Engagement went from near zero to thousands of genuine interactions within 3 months. Absolutely phenomenal work!”</blockquote><figcaption><b>James Mitchell</b>CEO, StyleBrand Co.</figcaption></figure>
-    <figure><blockquote>“Best investment we made. Afroza's Meta Ads campaign gave us a 4x return on ad spend. She knows exactly what she is doing and communicates brilliantly.”</blockquote><figcaption><b>Sarah Rodriguez</b>Owner, Bloom Boutique</figcaption></figure>
-    <figure><blockquote>“Incredibly professional. The content strategy she built set us apart from competitors. Our brand now has a real voice and identity. Highly recommend!”</blockquote><figcaption><b>David Kim</b>Founder, TechNova</figcaption></figure>
-    <figure><blockquote>“Working with Afroza was seamless. She understood our vision immediately and delivered content that exceeded expectations every single time.”</blockquote><figcaption><b>Lisa Park</b>Marketing Director, FreshFoods</figcaption></figure>
-  </div>
+  <p class="sub">5.0 average from 4 reviews on Upwork.</p>
+  <div class="quotes" id="quotes"></div>
 </section>
 
-<section class="about" id="about">
-  <div>
-    <h2>About me</h2>
-    <p>I specialise in social media and digital marketing. I bring strategy, creative work and data together, so the posts, the ads and the brand all say the same thing.</p>
-    <p>You work with me directly, from the first plan to the monthly report.</p>
-    <div class="row">
-      <a class="btn dark" href="https://www.upwork.com/freelancers/afrozaakter" target="_blank" rel="noopener">My Upwork profile</a>
-      <a class="btn edge" href="review.html">Leave a review</a>
+<section id="about">
+  <div class="about">
+    <img src="assets/web/profile.webp" width="896" height="1200" alt="Afroza Akter" loading="lazy">
+    <div>
+      <h2>I'm Afroza</h2>
+      <p>I am a short-form video editor and AI video creator in Bangladesh. I have more than four years of hands-on social media experience, so I edit for the feed, not just the timeline.</p>
+      <p>I have grown an Instagram account from about 300 to more than 3,000 followers. My degree is in marketing, and I work in English, Bengali and Hindi.</p>
+      <div class="cta left"><a class="btn line" href="https://www.upwork.com/freelancers/~01c1aa9cfa212431ca" target="_blank" rel="noopener">See my Upwork profile</a><a class="btn line" href="https://www.youtube.com/shorts/syCH-q8UNc4" target="_blank" rel="noopener">Watch a client review</a></div>
     </div>
   </div>
-  <ul>
-    <li><b>5+</b> years in digital marketing</li>
-    <li><b>150+</b> clients</li>
-    <li><b>500+</b> campaigns launched</li>
-  </ul>
 </section>
 
-<div class="paar wide" aria-hidden="true"></div>
-<section class="contact" id="contact">
-  <div>
-    <h2>Tell me about your brand</h2>
-    <p>I reply within 24 hours. I work Saturday to Thursday, 9am to 9pm Bangladesh time.</p>
-    <p class="ways"><span>WhatsApp</span><a href="https://wa.me/8801732522501" target="_blank" rel="noopener">+880 1732-522501</a></p>
-    <p class="ways"><span>Email</span><a href="mailto:afrozaaktershila.work@gmail.com">afrozaaktershila.work@gmail.com</a></p>
+<section id="faq">
+  <h2>Questions people ask</h2>
+  <div class="faq">
+    <details open><summary>What if I have no footage at all?</summary><p>Product photos are enough. I build the video with AI, then finish it by hand with editing, color and sound design.</p></details>
+    <details><summary>Will the AI video show my real product?</summary><p>Yes. I start from your own product photos, and you check the first video before I make any more.</p></details>
+    <details><summary>What should I send you?</summary><p>Your raw clips or a product link, plus one or two videos you like. I will reply with a hook idea for your first video.</p></details>
+    <details><summary>Which platforms do you make videos for?</summary><p>TikTok, Instagram Reels, YouTube Shorts, and paid ads on TikTok, Instagram and Facebook. You get the right format for each one.</p></details>
+    <details><summary>When can I reach you?</summary><p>Saturday to Thursday, 9am to 9pm Bangladesh time (UTC+6). I reply within 24 hours.</p></details>
   </div>
+</section>
+
+<section id="contact">
+  <h2>Let's make yours</h2>
+  <p class="sub">Tell me about the product. I will reply with a hook idea.</p>
   <form id="form">
     <label for="name">Your name<input id="name" name="from_name" autocomplete="name" required></label>
     <label for="email">Email<input id="email" name="reply_to" type="email" autocomplete="email" required></label>
-    <label for="service">What do you need?
-      <select id="service" name="service"><option>Social Media Management</option><option>Content Creation</option><option>Paid Advertising</option><option>Brand Development</option><option>SEO and Strategy</option><option>Other</option></select></label>
-    <label for="message">Your message<textarea id="message" name="message" rows="4" required></textarea></label>
-    <button class="btn gold" id="send">Send message</button>
-    <p id="status" role="status"></p>
+    <label for="service" class="wide">What do you need?
+      <select id="service" name="service"><option>Edit my footage</option><option>AI video from product photos</option><option>A set of videos every month</option><option>Social media management</option><option>Something else</option></select></label>
+    <label for="message" class="wide">Product link or details<textarea id="message" name="message" rows="4" required></textarea></label>
+    <button class="btn white wide" id="send">Send</button>
+    <p id="status" class="wide" role="status"></p>
   </form>
+  <p class="direct">Or write to me on <a href="https://wa.me/8801732522501" target="_blank" rel="noopener">WhatsApp, +880 1732-522501</a>, or at <a href="mailto:afrozaaktershila.work@gmail.com">afrozaaktershila.work@gmail.com</a></p>
 </section>
 </main>
 
 <footer>
-  <span>© <span id="year">2026</span> Afroza Akter</span>
-  <a href="#top">Back to top</a>
+  <p>Send one clip.<br>See what it becomes.</p>
+  <div><span>© <span id="year">2026</span> Afroza Akter</span><a href="review.html">Leave a review</a><a href="#top">Back to top</a></div>
 </footer>
 
-<dialog id="box" aria-label="Slide viewer">
-  <img id="big" alt="">
-  <div class="bar">
-    <button class="btn line" id="prev">Previous</button><span id="count"></span><button class="btn line" id="next">Next</button>
-    <button class="btn gold" id="close">Close</button>
-  </div>
+<dialog id="box" aria-label="Viewer">
+  <div id="stage"></div>
+  <div class="bar"><button class="btn line" id="prev">Previous</button><span id="count"></span><button class="btn line" id="next">Next</button><button class="btn white" id="close">Close</button></div>
 </dialog>
 
 <script src="js/site.js"></script>
